@@ -1,0 +1,355 @@
+html {
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-top: 0px;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+body {
+    margin: 0 5px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    background-image: url('images/banner.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #2D444D;
+}
+.overlay-txt p {
+    font-family: 'Berlin Sans FB Demi';
+    padding-top: 10px;
+    padding-bottom: 20px;
+    font-size: 20px;
+    color: #c8cec4;
+    text-align: center;
+}
+.overlay-txt h2 {
+    font-family: 'Belligoes';
+    padding-top: 10px;
+    padding-bottom: 20px;
+    font-size: 30px;
+    color: #BED4AF;
+    text-align: center;
+}
+.overlay-txt2 {
+    width: 95%;
+    min-height: calc(100vh - 30px);
+    justify-self: center;
+    margin: 0 auto;
+    background-color: rgba(0, 0, 0, 0.445);
+    border: 1px solid #ffffff;
+    display: grid;
+    grid-template-columns: 240px 1fr 240px;
+    grid-template-rows: auto auto auto auto auto;
+    gap: 10px;
+    padding-bottom: 30px;
+}
+.button-right {
+    grid-row: 1;
+    grid-column: 3;
+    justify-self:center;
+}
+.overlay-txt2 h1 {
+    grid-row: 1;
+    grid-column: 2;
+    font-family: 'Belligoes';
+    padding: 10px;
+    font-size: 90px;
+    color: #BED4AF;
+    text-align: center;
+}
+.welcome-txt {
+    grid-row: 3;
+    grid-column: 2;
+    font-family: 'Belligoes';
+    padding-bottom: 15px;
+    font-size: 20px;
+    color: #BED4AF;
+    text-align: center;
+}
+.main-nav {
+    grid-row: 4;
+    grid-column: 1 / -1; /* Spans across all 3 columns */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 15px;
+    border-top: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+    background-color: #20181D;
+    opacity: 0.9;
+}
+.nav-link {
+    color: #BED4AF;
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    padding: 8px 16px;
+    background-color: #2D444D;
+    border-radius: 5px;
+}
+
+.nav-link:hover {
+    background-color: #3d3d3d;
+}
+.nav-link:active {
+    transform: scale(0.97);
+}
+.copy-btn {
+    margin-top: 8px;
+    padding: 6px 12px;
+    width: 100%;
+    background-color: #6B6B6B;
+    color: white;
+    border: 1px solid #999;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.copy-btn:hover {
+    background-color: #383838;
+}
+
+/* actually the contact button */
+.info-btn {
+    background-color: #A4E5B1;
+    color: #20181D;
+    font-weight: bold;
+    height: 40px;
+    width: 110px;
+    font-family: 'Courier New', Courier, monospace;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+.button-right .info-btn:hover {
+    filter: invert(0.7);
+}
+.acc-icon {
+    margin-top: 10px;
+    margin-left: 10px;
+    justify-self: start;
+    grid-row: 1;
+    grid-column: 1;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+.acc-btn {
+    border: none; 
+    background: none; 
+    cursor: pointer;
+}
+.acc-btn img {
+    border-radius: 10%;
+}
+.acc-btn img:hover {
+    filter: invert(0.7);
+}
+
+.acc-icon .myacc {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: center;
+}
+.acc-icon .boxacc {
+    background-color: #6B6B6B;
+    padding: 4px 12px;
+    border-radius: 15px;
+    margin-top: 8px;
+}
+.boxacc span {
+    align-self: center;
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    margin: 0;
+}
+/* Shared styling for all 3 bottom frames */
+.frame1, .frame2, .frame3 {
+    background-color: rgba(58, 58, 58, 0.9);
+    border: 1px solid #808080;
+    border-radius: 8px;
+    padding: 18px;
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+.frame1 {
+    grid-row: 5;
+    grid-column: 1;
+    width: 100%; 
+    background-color: #20181D;
+    opacity: 0.9;
+}
+
+
+/* TABLE ON LEFT SIDE FOR WORKING HOURS FRAME 1 */
+.working-hours-table {
+    width: 100%;
+    border-collapse: separate;
+    margin-top: 10px;
+    font-size: 13px;
+    text-align: center;
+}
+th {
+    background-color: #A4E5B1;
+    color: black;
+    font-weight: bold;
+}
+
+td {
+    background-color: #BED4AF;
+    color: black;
+}
+.working-hours-table th,
+.working-hours-table td {
+    border: 1px solid #777;
+    padding: 8px 6px;
+}
+
+.working-hours-table td:last-child {
+    white-space: nowrap;
+}
+/* END OF IT */
+
+.frame2 {
+    grid-row: 5;
+    grid-column: 2;
+    background-color: #20181D;
+    opacity: 0.9;
+    display: flex;
+    flex-direction: column;
+}
+
+.frame3 {
+    grid-row: 5;
+    grid-column: 3;
+    width: 100%;
+    background-color: #20181D;
+    opacity: 0.9;
+}
+.side-card h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 16px;
+    border-bottom: 1px solid #777;
+    padding-bottom: 8px;
+    text-align: center;
+}
+.gallery-card h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 20px;
+    border-bottom: 1px solid #777;
+    padding-bottom: 8px;
+    text-align: center;
+}
+/* Left side offer boxes which now shows the working hours */
+.offer-box {
+    background-color: #2D444D;
+    border-left: 3px solid #bbbbbb;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    text-align: center;
+}
+.offer20 {
+    color: #A4E5B1;
+    font-size: 18px;
+}
+.offer-box p {
+    margin: 5px 0 0 0;
+    color: #dddddd;
+}
+/* Middle 2x2 image gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+.gallery-grid img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    border: 1px solid #888;
+    transition: transform 0.2s;
+}
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+.inner-footer {
+    margin-top: auto;
+    padding-top: 15px;
+    text-align: right;     
+    font-size: 13px;
+    color: #BED4AF;
+}
+/* Right side aftercare list */
+.tips-list {
+    padding-left: 16px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e0e0e0;
+}
+.tips-list li {
+    margin-bottom: 10px;
+}
+#side-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 33.33vw;
+    background-color: #2D444D;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    z-index: 9999;
+    padding: 20px;
+    box-sizing: border-box;
+    transform: translateX(-100%);
+    transition: transform 0.5s ease-in-out;
+}
+#side-panel.panel-visible {
+    transform: translateX(0);
+}
+#close-panel-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    float: right;
+}
+@media (max-width: 850px) {
+    .overlay-txt2 {
+        grid-template-columns: 1fr;
+    }
+    .overlay-txt2 h1 {
+        grid-column: 1;
+        grid-row: auto;
+        font-size: 42px;
+    }
+    .welcome-txt, .button-right, .acc-icon,
+    .frame1, .frame2, .frame3, .main-nav {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: center;
+    }
+    .main-nav {
+        flex-wrap: wrap;
+    }
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    #side-panel {
+        width: 85vw;
+    }
+}
+

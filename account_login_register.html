@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Account Login &amp; Registration</title>
+	<link rel="stylesheet" href="account_login_register.css">
+</head>
+<body>
+	<main class="account-page">
+		<header class="account-header">
+			<img class="account-icon" src="images/accicon.png" alt="Account">
+			<h1>The Tattoo Community Shop</h1>
+			<p>Log in or create an account to continue.</p>
+		</header>
+		<div class="account-forms">
+			<section class="account-card" aria-labelledby="login-title">
+				<h2 id="login-title">Log in</h2>
+				<form id="login-form" action="#" method="post">
+					<label for="login-username">Username or email</label>
+					<input id="login-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="254">
+					
+					<label for="login-password">Password</label>
+					<input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="18">
+					
+					<p id="login-error" class="error-msg"></p>
+					<button type="submit" id="submit-btn">Log in</button>
+				</form>
+			</section>
+			<section class="account-card" aria-labelledby="register-title">
+				<h2 id="register-title">Create an account</h2>
+				<form id="register-form" action="#" method="post">
+					<label for="register-username">Username</label>
+					<input id="register-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="254">
+					
+					<label for="register-email">Email</label>
+					<input id="register-email" name="email" type="email" autocomplete="email" required>
+					
+					<label for="register-password">Password</label>
+					<input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="18">
+					
+					<p id="register-error" class="error-msg"></p>
+					<button type="submit" id="register-btn">Register</button>
+				</form>
+			</section>
+		</div>
+	</main>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="panel.js"></script>
+</body>
+</html>
+
+<!-- koshnica!!!!!!!!!!! dobavi koshnica -->

@@ -160,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const { error } = await supabaseClient.auth.signUp({
             email,
             password,
-            options: {data: username} }
-        );
+            options: {data: {username} }
+        });
 
         if (error) {
             registerError.textContent = error.message;

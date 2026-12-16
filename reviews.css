@@ -4,9 +4,11 @@
     padding: 0;
 }
 
-body {
+html, body {
     font-family: 'Courier New', Courier, monospace;
     min-height: 100vh;
+    max-width: 100%;
+    overflow-x: hidden;
     background-color: #20181D;
     background-image:
         linear-gradient(to right, #20181D 45%, rgba(32, 24, 29, 0.35) 70%, rgba(32, 24, 29, 0.15) 100%),
@@ -21,6 +23,7 @@ body {
 }
 
 main {
+    width: 100%;
     max-width: 680px;
     margin: 0 auto;
     background-color: rgba(32, 24, 29, 0.94);

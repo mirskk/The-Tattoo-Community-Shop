@@ -249,7 +249,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (form2) {
         const list = document.getElementById('review-list');
         const count = document.getElementById('review-count');
-        const STORAGE_KEY = 'tattoo_shop_reviews';
 
         function updateCount() {
             const total = list.querySelectorAll('.review').length;
@@ -284,37 +283,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
             list.prepend(article);
         }
+        async function loadReviews() {
+            const { data, error } = await supabaseClient
+                .from('reviews')
+                .select('rating, review_text, created_at')
+                .order('created_at', { ascending: true });
 
-        // Load previously saved reviews when page opens
-        const savedReviews = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        savedReviews.forEach(r => renderReview(r.rating, r.dateIso, r.dateText, r.text));
-
-        form2.addEventListener('submit', (event) => {
+            if (!error && data) {
+                data.forEach(row => {
+                    const d = new Date(row.created_at);
+                    const dateIso = d.toISOString().slice(0, 10);
+                    const dateText = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                    renderReview(row.rating, dateIso, dateText, row.review_text);
+                });
+            }
+            updateCount();
+        }
+        form2.addEventListener('submit', async (event) => {
             event.preventDefault();
             if (!form2.reportValidity()) return;
 
             const rating = Number(form2.elements.rating.value);
             if (!Number.isInteger(rating) || rating < 1 || rating > 5) return;
 
-            const now = new Date();
-            const dateIso = now.toISOString().slice(0, 10);
-            const dateText = now.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
             const text = form2.elements.review.value.trim();
 
-            renderReview(rating, dateIso, dateText, text);
+            const { data, error } = await supabaseClient
+                .from('reviews')
+                .insert([{ rating: rating, review_text: text }])
+                .select();
 
-            // Save to localStorage so it persists across page switches
-            savedReviews.push({ rating, dateIso, dateText, text });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedReviews));
-
-            form2.reset();
-            updateCount();
+            if (!error && data && data[0]) {
+                const d = new Date(data[0].created_at);
+                const dateIso = d.toISOString().slice(0, 10);
+                const dateText = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                renderReview(rating, dateIso, dateText, text);
+                form2.reset();
+                updateCount();
+            } else {
+                console.error('Supabase insert error:', error);
+                alert('Could not save review right now.');
+            }
         });
-
-        updateCount();
+        loadReviews();
     }
-
-    
 });
 
 

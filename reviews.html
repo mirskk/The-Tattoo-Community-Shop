@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="description" content="Read and submit customer reviews for The Tattoo Community Shop.">
+	<link rel="icon" href="images/accicon.png" type="image/png">
+    <link rel="stylesheet" href="reviews.css" type="text/css">
+    <link rel="stylesheet" href="fontholder.css" type="text/css">
+	<title>Customer Reviews</title>
+</head>
+<body>
+	<header>
+	<nav class="main-nav">
+		<a href="index.html" class="nav-link">Home</a>
+		<a href="direct_message.html" class="nav-link">Direct Message</a>
+		<a href="reviews.html" class="nav-link">Reviews</a>
+	</nav>
+	</header>
+	<main>
+		<h1>Customer reviews</h1>
+		<p class="intro">Share your experience, or browse what others have to say. The reviews are anonymous!</p>
+
+		<section class="panel" aria-labelledby="form-title">
+			<h2 id="form-title">Write a review</h2>
+			<form id="review-form">
+				<div class="field">
+					<label for="rating">Rating (1–5)</label>
+					<input id="rating" name="rating" type="number" min="1" max="5" step="1" required inputmode="numeric" placeholder="5">
+				</div>
+				<div class="field">
+					<label for="review-text">Your review <span>(optional)</span></label>
+					<textarea id="review-text" name="review" maxlength="1000" placeholder="What did you think?"></textarea>
+					<p class="hint">Your rating is required. Review text is optional.</p>
+				</div>
+				<button type="submit">Add review</button>
+			</form>
+		</section>
+
+		<section aria-labelledby="reviews-title">
+			<div class="reviews-heading">
+				<h2 id="reviews-title">Reviews</h2>
+				<span id="review-count" aria-live="polite"></span>
+			</div>
+			<div class="review-list" id="review-list">
+				<article class="review">
+					<div class="review-top"><span class="rating" aria-label="5 out of 5">★★★★★ <span>5/5</span></span><time>June 12, 2025</time></div>
+					<p>Great experience. Everything was easy to use and worked as expected.</p>
+				</article>
+				<article class="review">
+					<div class="review-top"><span class="rating" aria-label="4 out of 5">★★★★☆ <span>4/5</span></span><time>May 28, 2025</time></div>
+					<p>Really good overall. I would happily recommend it.</p>
+				</article>
+				<article class="review">
+					<div class="review-top"><span class="rating" aria-label="3 out of 5">★★★☆☆ <span>3/5</span></span><time>May 10, 2025</time></div>
+					<p>It was fine, though there is a little room for improvement.</p>
+				</article>
+			</div>
+		</section>
+	</main>
+	<footer>
+		<p>&copy; 2026 The Tattoo Community Shop. All rights reserved.</p>
+	</footer>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="panel.js"></script>
+</body>
+</html>

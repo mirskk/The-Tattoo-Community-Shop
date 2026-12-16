@@ -211,14 +211,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const link = event.target.closest('.nav-link');
             if (!link) return;
 
-            event.preventDefault();
             const page = link.getAttribute('data-page');
-            console.log('Clicked:', page);
 
             if (page === 'home') {
                 mainView.innerHTML = homeHTML;
                 return;
             }
+            if (!page) return;
+            event.preventDefault();
 
             try {
                 const response = await fetch(page);
@@ -229,6 +229,92 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    const user = window.authenticatedUser;
+    if (user && user.authenticated === true && typeof user.usernameOrEmail === "string") {
+        document.getElementById("sender").value = user.usernameOrEmail;
+    }
+
+    const form1 = document.getElementById("direct-message-form");
+    if (form1) {
+        const status = document.getElementById("form-status");
+        form1.addEventListener("submit", (event) => {
+            event.preventDefault();
+            status.textContent = "Your message has been sent.";
+            status.classList.remove("error");
+            form1.reset();
+        });
+    }
+
+    const form2 = document.getElementById('review-form');
+    if (form2) {
+        const list = document.getElementById('review-list');
+        const count = document.getElementById('review-count');
+        const STORAGE_KEY = 'tattoo_shop_reviews';
+
+        function updateCount() {
+            const total = list.querySelectorAll('.review').length;
+            count.textContent = `${total} ${total === 1 ? 'review' : 'reviews'}`;
+        }
+
+        function renderReview(rating, dateIso, dateText, text) {
+            const article = document.createElement('article');
+            article.className = 'review';
+
+            const top = document.createElement('div');
+            top.className = 'review-top';
+            const stars = document.createElement('span');
+            stars.className = 'rating';
+            stars.setAttribute('aria-label', `${rating} out of 5`);
+            stars.append(document.createTextNode(`${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} `));
+            const score = document.createElement('span');
+            score.textContent = `${rating}/5`;
+            stars.append(score);
+
+            const date = document.createElement('time');
+            date.dateTime = dateIso;
+            date.textContent = dateText;
+            top.append(stars, date);
+            article.append(top);
+
+            if (text) {
+                const paragraph = document.createElement('p');
+                paragraph.textContent = text;
+                article.append(paragraph);
+            }
+
+            list.prepend(article);
+        }
+
+        // Load previously saved reviews when page opens
+        const savedReviews = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        savedReviews.forEach(r => renderReview(r.rating, r.dateIso, r.dateText, r.text));
+
+        form2.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!form2.reportValidity()) return;
+
+            const rating = Number(form2.elements.rating.value);
+            if (!Number.isInteger(rating) || rating < 1 || rating > 5) return;
+
+            const now = new Date();
+            const dateIso = now.toISOString().slice(0, 10);
+            const dateText = now.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+            const text = form2.elements.review.value.trim();
+
+            renderReview(rating, dateIso, dateText, text);
+
+            // Save to localStorage so it persists across page switches
+            savedReviews.push({ rating, dateIso, dateText, text });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedReviews));
+
+            form2.reset();
+            updateCount();
+        });
+
+        updateCount();
+    }
+
+    
 });
 
 

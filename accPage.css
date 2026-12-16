@@ -1,4 +1,4 @@
-/* Makes the injected panel fill the full height so Log out hits the bottom */
+/* panel fill the full height */
 #panel-content {
     height: calc(100vh - 75px);
     display: flex;
@@ -43,7 +43,7 @@
     margin: 20px 0;
 }
 
-/* Side-by-side promo buttons */
+/* promo buttons */
 .acc-row {
     display: flex;
     gap: 10px;
@@ -56,14 +56,14 @@
     font-size: 13px;
 }
 
-/* Stacked menu list */
+/* menu list */
 .acc-menu {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-/* Shared button style for all panel buttons */
+/* all panel buttons */
 .acc-btn-item {
     width: 100%;
     padding: 12px 14px;

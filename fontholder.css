@@ -1,6 +1,7 @@
 @font-face {
     font-family: 'Belligoes';
-    src: local('Belligoes'), 
+    src: local('Belligoes'),
          local('Belligoes-Regular'),
-         url('.\\belligoes_font\\Belligoes-Regular.ttf') format('truetype'); 
+         url('belligoes_font/Belligoes-Regular.ttf') format('truetype');
 }
+

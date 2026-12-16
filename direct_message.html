@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="description" content="Send a direct message or support inquiry to The Tattoo Community Shop.">
+	<link rel="icon" href="images/accicon.png" type="image/png">
+	<link rel="stylesheet" href="direct_message.css" type="text/css">
+    <link rel="stylesheet" href="fontholder.css" type="text/css">
+	<title>Send a direct message</title>
+</head>
+<body>
+	<header>
+		<nav class="main-nav">
+			<a href="index.html" class="nav-link">Home</a>
+			<a href="direct_message.html" class="nav-link">Direct Message</a>
+			<a href="reviews.html" class="nav-link">Reviews</a>
+		</nav>
+	</header>
+	<main class="card">
+		<h1>Send a direct message</h1>
+		<p class="intro">Tell us how we can help. Select any tags that describe your message.</p>
+
+		<form id="direct-message-form" action="/api/direct-messages" method="post">
+			<div class="field">
+				<label for="sender">Username/email</label>
+				<input id="sender" name="username_email" type="text" autocomplete="username" required>
+			</div>
+			<div class="field">
+				<label for="title">Title</label>
+				<input id="title" name="title" type="text" maxlength="120" required>
+			</div>
+			<div class="field">
+				<label for="message">Message</label>
+				<textarea id="message" name="message" maxlength="5000" required></textarea>
+			</div>
+			<fieldset>
+				<legend>Tags (optional)</legend>
+				<div class="tags">
+					<label class="tag"><input type="checkbox" name="tags" value="Return package">Return package</label>
+					<label class="tag"><input type="checkbox" name="tags" value="Damaged package">Damaged package</label>
+					<label class="tag"><input type="checkbox" name="tags" value="Wrong order">Wrong order</label>
+				</div>
+			</fieldset>
+			<button type="submit">Send message</button>
+			<p class="status" id="form-status" role="status" aria-live="polite"></p>
+		</form>
+	</main>
+	<footer>
+		<p>&copy; 2026 The Tattoo Community Shop. All rights reserved.</p>
+	</footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="panel.js"></script>
+</body>
+</html>

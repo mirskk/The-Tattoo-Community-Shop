@@ -10,8 +10,12 @@ body {
     min-height: 100vh;
     box-sizing: border-box;
     background-image: url('images/banner.webp');
-    background-size: cover;
-    background-position: center;
+    background-image:
+        linear-gradient(to right, #20181D 45%, rgba(32, 24, 29, 0.35) 70%, rgba(32, 24, 29, 0.15) 100%),
+        url('images/banner.webp');
+    background-size: 100% 100%, 60% 100%;
+    background-position: left top, right top;
+    background-repeat: no-repeat;
     background-attachment: fixed;
     background-color: #2D444D;
 }
@@ -43,6 +47,7 @@ body {
     grid-template-rows: auto auto auto auto auto;
     gap: 10px;
     padding-bottom: 30px;
+    position: relative;
 }
 .button-right {
     grid-row: 1;
@@ -67,9 +72,11 @@ body {
     color: #BED4AF;
     text-align: center;
 }
+
+/* MAIN NAVIGATION PANEL */
 .main-nav {
     grid-row: 4;
-    grid-column: 1 / -1; /* Spans across all 3 columns */
+    grid-column: 1 / -1;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -128,6 +135,8 @@ body {
 .button-right .info-btn:hover {
     filter: invert(0.7);
 }
+
+/* ACCOUNT BUTTON */
 .acc-icon {
     margin-top: 10px;
     margin-left: 10px;
@@ -148,25 +157,7 @@ body {
 }
 .acc-btn img:hover {
     filter: invert(0.7);
-}
-
-.acc-icon .myacc {
-    grid-row: 2;
-    grid-column: 1;
-    justify-self: center;
-}
-.acc-icon .boxacc {
-    background-color: #6B6B6B;
-    padding: 4px 12px;
-    border-radius: 15px;
-    margin-top: 8px;
-}
-.boxacc span {
-    align-self: center;
-    color: white;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 14px;
-    margin: 0;
+    transform: scale(1.08);
 }
 /* Shared styling for all 3 bottom frames */
 .frame1, .frame2, .frame3 {
@@ -249,6 +240,38 @@ td {
     padding-bottom: 8px;
     text-align: center;
 }
+
+/* BASKET BUTTON */
+
+.order-basket {
+    position: absolute;
+    margin-top: none;
+    top: 0px;
+    right: 30px;
+    z-index: 1000;
+}
+.basket-btn {
+    background: transparent;
+    border: none;
+    color: #A4E5B1;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: absolute;
+    right: 50px;
+    top: 75px;
+}
+
+.basket-btn img {
+    filter: brightness(0) saturate(100%) invert(86%) sepia(13%) saturate(468%) hue-rotate(53deg) brightness(94%) contrast(88%);
+    transition: transform 0.2s;
+}
+
+.basket-btn:hover img {
+    transform: scale(1.08);
+}
+
 /* Left side offer boxes which now shows the working hours */
 .offer-box {
     background-color: #2D444D;
